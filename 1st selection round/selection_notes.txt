@@ -1,0 +1,69 @@
+LGK candidate selection
+
+35 new candidates; no accession overlap with the supplied 24-enzyme list.
+
+Input: Clustal Omega job clustalo-I20261202-025318-0197-68070176-p1m. Used sqr.fa alignment, sequence FASTA and pim identity matrix. Tree files were not needed. All 595 aligned sequences were checked against the submitted sequences. LGK.9 has 441 residues in the supplied input.
+
+Method
+Seed divergence is 100 minus Clustal PIM percent identity, a descriptive sequence difference measure, not an evolutionary substitution distance. Five equal-width divergence bands across eligible sequences receive 3, 5, 7, 9, 11 slots from closest to most divergent. Minimum coverage is 80% of LGK.9 residue-bearing alignment columns. This is a permissive alignment-quality screen, not a biological activity filter. Seed, supplied exclusions, nonstandard sequences and sequences identical to available old references or seed were excluded. No catalytic-residue or domain filters were applied.
+
+Within each band, deterministic farthest-first selection maximizes the minimum gap-aware aligned distance to the available old panel, LGK.9 and all candidates already selected. Gap-aware distance counts mismatches or residue-gap pairs across columns with at least one residue; double-gap columns are ignored. This samples different sequence directions rather than solely picking the lowest identity to LGK.9. Bands are processed closest first; this is a greedy heuristic, not a globally optimal solution. Exact sequence duplicates are not selected twice. PIM identity and gap-aware identity are different metrics and are labeled separately in the table.
+
+Taxonomy was not independently checked: this selection assumes the supplied cluster is the fungal-only set described by the user. Alignment-based selection does not predict activity. Highly divergent alignments merit structural inspection before ordering. Four excluded IDs are absent from the input; they cannot overlap by accession, but sequence identity to those four could not be checked.
+
+Excluded IDs absent from input: A0A0A1Z943, A0A0F6B138, A0A3S3DBM8, B7HRD6
+
+Band allocation (divergence = 100 - PIM identity; lower inclusive, upper exclusive except final):
+{'band': 1, 'divergence_min_pct': 20.89, 'divergence_max_pct': 31.482, 'eligible': 248, 'selected': 3}
+{'band': 2, 'divergence_min_pct': 31.482, 'divergence_max_pct': 42.074, 'eligible': 62, 'selected': 5}
+{'band': 3, 'divergence_min_pct': 42.074, 'divergence_max_pct': 52.666, 'eligible': 119, 'selected': 7}
+{'band': 4, 'divergence_min_pct': 52.666, 'divergence_max_pct': 63.258, 'eligible': 66, 'selected': 9}
+{'band': 5, 'divergence_min_pct': 63.258, 'divergence_max_pct': 73.85, 'eligible': 66, 'selected': 11}
+
+Selected accessions:
+A0A517LEJ0
+A0A1J7JU78
+A0A081CMX8
+A0A5J5EFU9
+T0KDR0
+A0A3M7E9X6
+S3C3P3
+E9F673
+A0A0D2BMA3
+A5DMU9
+A0A1X7RH60
+A0A4U0U1E1
+A0A0D2BHN8
+A0A167F2C3
+A0A0C2EXA4
+A0A1R1PRK4
+W6MV67
+A0A420Y7M2
+A0A0E9NR84
+G3BCQ1
+A0A427YP28
+A0A1Q5UKD0
+A0A559MDR5
+A0A3A2ZNW9
+A0A0A2WJB8
+A0A2V1D1B8
+A0A6A5WEP8
+A0A2T2NAI3
+A0A7C8I2D8
+A0A6A5ZUQ8
+A0A2V1D180
+A0A2V1D2M4
+E5A3R6
+A0A6A7A3D5
+A0A163GZF0
+
+Outputs
+selected_35.csv: selected candidate metrics and nearest panel neighbors.
+selected_35.fasta: unaligned full input sequences for selected candidates.
+selected_accessions.txt: accession list.
+all_candidates_audit.csv: all input records, filters and selections.
+selection_summary.json: parameters, counts and validation.
+select_candidates.py: reusable Python standard-library selector.
+
+Re-run with Python: select_candidates.py --input-dir PATH_TO_JOB_DIRECTORY
+Optional parameters: --seed LGK.9 --min-coverage 0.80 --quotas 3,5,7,9,11 --output-dir PATH

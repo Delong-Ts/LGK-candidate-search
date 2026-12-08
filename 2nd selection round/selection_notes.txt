@@ -1,0 +1,26 @@
+Dual-anchor LGK candidate selection
+
+Input: C:\Users\tsway\Downloads\clustalo-I20261208-000432-0437-5564864-p1m
+The paths attached in chat named the older December 2 job. The newer December 8 job was found in Downloads and used because it contains all 24 supplied UniParc references, unlike the older job. Originals were not modified.
+
+Anchors: LGK.9 and G9MPI9. Their supplied PIM identity is 68.66%.
+Header metadata such as status=inactive was not interpreted as experimental activity.
+
+35 candidates selected, excluding both aliases of every original enzyme and any sequence identical to an available original reference or either anchor. References with different UniProt and UniParc sequences are both excluded and both used for diversity comparisons; no assumption of sequence equivalence is made.
+
+Parameters: minimum reference-column coverage 80.0% independently against each anchor; no catalytic-site or domain filters; standard amino acids only. Taxonomy is assumed from the supplied fungal cluster and was not independently verified.
+
+Close group: minimum 70.0% Clustal PIM identity to EACH anchor. First pick maximizes the lower of the two identities. Remaining close picks maximize panel diversity within this same constraint.
+Other groups: four equal-width bands in joint divergence over eligible non-close candidates. Joint divergence = 100 - maximum(identity to LGK.9, identity to G9MPI9); consequently, high joint divergence requires divergence from BOTH anchors. This is sequence dissimilarity, not evolutionary substitution distance. An average would incorrectly classify sequences close to one anchor as distant from both.
+Quotas: [3, 5, 7, 9, 11], ordered close group then four increasing joint-divergence bands. Band quotas are unequal by design, not proportional to abundance. The non-close groups may contain sequences preferentially similar to one anchor; individual identities and their difference are reported.
+
+Within each divergence group: deterministic farthest-first selection maximizes the minimum gap-aware full-alignment distance to all available original-panel records, both anchors and already selected candidates. Gap-aware distance counts mismatches plus residue-gap pairs over columns with at least one residue; double gaps are ignored. Groups are processed closest first. Exact sequence duplicates are excluded across all selected groups. This greedy heuristic samples different sequence directions; it does not optimize a global objective or predict activity. Gap-aware diversity scores and Clustal PIM identities use different definitions and are labeled separately.
+
+Verification: input alignment and unaligned FASTA sequence correspondence; equal alignment lengths; PIM IDs, dimensions, diagonal and symmetry; all 24 UniParc references present; no excluded aliases or identical original reference sequences selected; 35 unique candidate sequences. Full record filtering is in all_candidates_audit.csv. original_24_alias_audit.csv lists sequence agreement between the supplied aliases.
+
+Retained from the previous panel: 23 of 35. Overlap with that earlier NEW panel was allowed; only the user's original 24 were excluded.
+Highly divergent alignment regions should be checked before ordering. An 80% coverage screen permits substantial gaps and is an explicit adjustable assumption.
+
+Reproduce using select_dual_anchor.py (kept beside select_candidates.py):
+--input-dir PATH_TO_JOB_DIRECTORY --output-dir OUTPUT_DIRECTORY
+Optional: --min-coverage 0.80 --close-identity 70 --quotas 3,5,7,9,11
